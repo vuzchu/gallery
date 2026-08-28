@@ -13,9 +13,11 @@
 <body>
 
 <!--
-  IMAGE SLOTS — replace when you have your own photos.
-  Each placeholder below has a data-slot label naming the file to drop
-  into /assets/images/. Swap the .ph <div> for an <img src="assets/images/FILE" alt="..."> tag.
+  IMAGE SLOTS — assets/images/*.jpg are stock example photos for now.
+  Replace them with your own: just overwrite the same filename in
+  /assets/images/ (same name, same folder) and this page updates
+  automatically — no HTML/CSS edits needed. Each .ph <div> below is
+  tagged with a data-slot naming its file:
     hero.jpg              – big hero photo behind the top panel
     profile.jpg            – your photographer headshot (side panel + about card)
     portfolio-1..6.jpg     – the 6 category tiles (Portraits, Fashion, Landscape, Wildlife, Weddings, Commercial)
@@ -26,9 +28,7 @@
   <div class="container">
 
     <section class="hero-panel">
-      <div class="ph hero-panel__bg" data-slot="hero.jpg" role="img" aria-label="Jude photographing by the lake">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h3l1-2h8l1 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
-      </div>
+      <div class="ph hero-panel__bg" data-slot="hero.jpg" style="background-image:url('assets/images/hero.jpg');background-size:cover;background-position:center;" role="img" aria-label="Jude photographing by the lake"></div>
       <div class="hero-panel__scrim"></div>
 
       <div class="hero-topbar">
@@ -65,9 +65,9 @@
         <h1>Capturing Real Moments</h1>
         <div class="hero-footrow">
           <div class="avatar-stack" aria-hidden="true">
-            <span class="avatar"><div class="ph" data-slot="guest-1.jpg"></div></span>
-            <span class="avatar"><div class="ph tone-2" data-slot="guest-2.jpg"></div></span>
-            <span class="avatar"><div class="ph tone-3" data-slot="guest-3.jpg"></div></span>
+            <span class="avatar"><div class="ph" data-slot="guest-1.jpg" style="background-image:url('assets/images/guest-1.jpg');background-size:cover;background-position:center;"></div></span>
+            <span class="avatar"><div class="ph tone-2" data-slot="guest-2.jpg" style="background-image:url('assets/images/guest-2.jpg');background-size:cover;background-position:center;"></div></span>
+            <span class="avatar"><div class="ph tone-3" data-slot="guest-3.jpg" style="background-image:url('assets/images/guest-3.jpg');background-size:cover;background-position:center;"></div></span>
             <span class="avatar-more">100+</span>
           </div>
           <a href="#portfolio" class="hero-location">
@@ -84,7 +84,7 @@
         </button>
 
         <div class="side-profile">
-          <span class="avatar"><div class="ph" data-slot="profile.jpg"></div></span>
+          <span class="avatar"><div class="ph" data-slot="profile.jpg" style="background-image:url('assets/images/profile.jpg');background-size:cover;background-position:center;"></div></span>
           <div>
             <strong>Jude</strong>
             <span>Wedding &amp; Portrait Photographer</span>
@@ -144,7 +144,7 @@
       <div class="card-grid">
         <div class="photo-card">
           <a class="photo-card__link" href="detail.html">
-            <div class="ph" data-slot="portfolio-1.jpg"></div>
+            <div class="ph" data-slot="portfolio-1.jpg" style="background-image:url('assets/images/portfolio-1.jpg');background-size:cover;background-position:center;"></div>
             <div class="photo-card__scrim"></div>
             <div class="photo-card__body"><h3>Portraits</h3><span>18 photos</span></div>
           </a>
@@ -155,7 +155,7 @@
         </div>
         <div class="photo-card">
           <a class="photo-card__link" href="detail.html">
-            <div class="ph tone-2" data-slot="portfolio-2.jpg"></div>
+            <div class="ph tone-2" data-slot="portfolio-2.jpg" style="background-image:url('assets/images/portfolio-2.jpg');background-size:cover;background-position:center;"></div>
             <div class="photo-card__scrim"></div>
             <div class="photo-card__body"><h3>Fashion</h3><span>12 photos</span></div>
           </a>
@@ -166,7 +166,7 @@
         </div>
         <div class="photo-card">
           <a class="photo-card__link" href="detail.html">
-            <div class="ph tone-3" data-slot="portfolio-3.jpg"></div>
+            <div class="ph tone-3" data-slot="portfolio-3.jpg" style="background-image:url('assets/images/portfolio-3.jpg');background-size:cover;background-position:center;"></div>
             <div class="photo-card__scrim"></div>
             <div class="photo-card__body"><h3>Landscape</h3><span>27 photos</span></div>
           </a>
@@ -177,7 +177,7 @@
         </div>
         <div class="photo-card">
           <a class="photo-card__link" href="detail.html">
-            <div class="ph tone-4" data-slot="portfolio-4.jpg"></div>
+            <div class="ph tone-4" data-slot="portfolio-4.jpg" style="background-image:url('assets/images/portfolio-4.jpg');background-size:cover;background-position:center;"></div>
             <div class="photo-card__scrim"></div>
             <div class="photo-card__body"><h3>Wildlife</h3><span>9 photos</span></div>
           </a>
@@ -188,7 +188,7 @@
         </div>
         <div class="photo-card">
           <a class="photo-card__link" href="detail.html">
-            <div class="ph tone-2" data-slot="portfolio-5.jpg"></div>
+            <div class="ph tone-2" data-slot="portfolio-5.jpg" style="background-image:url('assets/images/portfolio-5.jpg');background-size:cover;background-position:center;"></div>
             <div class="photo-card__scrim"></div>
             <div class="photo-card__body"><h3>Weddings</h3><span>34 photos</span></div>
           </a>
@@ -199,7 +199,7 @@
         </div>
         <div class="photo-card">
           <a class="photo-card__link" href="detail.html">
-            <div class="ph tone-3" data-slot="portfolio-6.jpg"></div>
+            <div class="ph tone-3" data-slot="portfolio-6.jpg" style="background-image:url('assets/images/portfolio-6.jpg');background-size:cover;background-position:center;"></div>
             <div class="photo-card__scrim"></div>
             <div class="photo-card__body"><h3>Commercial</h3><span>15 photos</span></div>
           </a>
@@ -213,7 +213,7 @@
 
     <section class="about-strip" id="about">
       <div class="about-card">
-        <span class="about-card__avatar"><div class="ph" data-slot="profile.jpg"></div></span>
+        <span class="about-card__avatar"><div class="ph" data-slot="profile.jpg" style="background-image:url('assets/images/profile.jpg');background-size:cover;background-position:center;"></div></span>
         <div class="about-card__body">
           <p class="eyebrow">About Me</p>
           <h2>Hi, I'm Jude</h2>
