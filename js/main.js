@@ -1,46 +1,50 @@
 (function () {
   "use strict";
 
-  /* ---------- sticky header shadow ---------- */
-  var header = document.getElementById("siteHeader");
-  if (header) {
-    var onScroll = function () {
-      header.classList.toggle("is-scrolled", window.scrollY > 8);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-  }
+  /* ---------- side panel (nav drawer on mobile, static sidebar on desktop) ---------- */
+  var sideToggle = document.getElementById("sideToggle");
+  var sidePanel = document.getElementById("sidePanel");
+  var sideClose = document.getElementById("sideClose");
+  var sideBackdrop = document.getElementById("sideBackdrop");
 
-  /* ---------- mobile nav drawer ---------- */
-  var navToggle = document.getElementById("navToggle");
-  var mobileNav = document.getElementById("mobileNav");
-
-  function openNav() {
-    if (!mobileNav) return;
-    mobileNav.setAttribute("data-open", "true");
-    navToggle && navToggle.setAttribute("aria-expanded", "true");
+  function openSide() {
+    if (!sidePanel) return;
+    sidePanel.setAttribute("data-open", "true");
+    sideBackdrop && sideBackdrop.setAttribute("data-open", "true");
+    sideToggle && sideToggle.setAttribute("aria-expanded", "true");
     document.body.style.overflow = "hidden";
   }
 
-  function closeNav() {
-    if (!mobileNav) return;
-    mobileNav.setAttribute("data-open", "false");
-    navToggle && navToggle.setAttribute("aria-expanded", "false");
+  function closeSide() {
+    if (!sidePanel) return;
+    sidePanel.setAttribute("data-open", "false");
+    sideBackdrop && sideBackdrop.setAttribute("data-open", "false");
+    sideToggle && sideToggle.setAttribute("aria-expanded", "false");
     document.body.style.overflow = "";
   }
 
-  if (navToggle && mobileNav) {
-    navToggle.addEventListener("click", openNav);
-    mobileNav.querySelectorAll("[data-nav-close]").forEach(function (el) {
-      el.addEventListener("click", closeNav);
-    });
-    mobileNav.querySelectorAll("a").forEach(function (a) {
-      a.addEventListener("click", closeNav);
+  if (sideToggle && sidePanel) {
+    sideToggle.addEventListener("click", openSide);
+    sideClose && sideClose.addEventListener("click", closeSide);
+    sideBackdrop && sideBackdrop.addEventListener("click", closeSide);
+    sidePanel.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", closeSide);
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeNav();
+      if (e.key === "Escape") closeSide();
     });
   }
+
+  /* ---------- like toggle (portfolio + gallery cards) ---------- */
+  document.querySelectorAll(".photo-card__like").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var liked = btn.getAttribute("data-liked") === "true";
+      var countEl = btn.querySelector(".like-count");
+      var count = parseInt(countEl.textContent, 10) || 0;
+      btn.setAttribute("data-liked", liked ? "false" : "true");
+      countEl.textContent = liked ? count - 1 : count + 1;
+    });
+  });
 
   /* ---------- lightbox gallery (detail page) ---------- */
   var grid = document.getElementById("galleryGrid");
@@ -48,7 +52,7 @@
   var lightboxFrame = document.getElementById("lightboxFrame");
 
   if (grid && lightbox && lightboxFrame) {
-    var photos = Array.prototype.slice.call(grid.querySelectorAll("button"));
+    var photos = Array.prototype.slice.call(grid.querySelectorAll(".photo-card__link"));
     var current = 0;
 
     function render(index) {
