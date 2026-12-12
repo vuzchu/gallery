@@ -1,252 +1,812 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Jude Photographer — Wedding &amp; Portrait Photography</title>
-<meta name="description" content="Jude Photographer — capturing real moments. Portfolio, wedding stories and portraits." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quang Vũ & Hải Hà — 27.05.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Roboto+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,400&family=Oswald:wght@200..700&display=swap">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<style>
+:root{
+  --wall:#F7F1E6;--ink:#1E1B1A;--ink-60:rgba(30,27,26,.6);--ink-35:rgba(30,27,26,.35);--ink-15:rgba(30,27,26,.15);
+  --chip-on:#E8DCC4;--chip-ink:#1E1B1A;--drawer:#EFE4D3;--page:#FAF5EC;--band:#F1E8D8;--mat:#EFE6D6;
+  --pill:#1E1B1A;--pill-ink:#FFFFFF;--accent:#1E1B1A;--accent-ink:#FFFFFF;--add-hover:#3A3533;--toggle:#1E1B1A;--toggle-ink:#FFFFFF;
+  --serif:"Newsreader",Georgia,serif;--mono:"DM Mono","Roboto Mono",ui-monospace,monospace;--cond:"Oswald","Arial Narrow",sans-serif;
+  --u:min(calc(100vw / 1440),calc(100vh / 900));--w:calc(100vw / 1440);
+}
+@media (max-width:819px),(orientation:portrait) and (max-width:1100px),(orientation:landscape) and (max-height:500px){:root{--u:1px;--w:1px}}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--wall)}
+body{color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+button{background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+p,h1,h2,h3{margin:0;font-weight:inherit}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;height:calc(58*var(--u));display:flex;align-items:center;padding:0 calc(27*var(--u));z-index:30;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+body.paged .nav{background:var(--page);border-bottom-color:var(--ink-15)}
+.logo{font:500 max(11px,calc(21*var(--u)))/1 var(--serif);letter-spacing:-.01em;margin-right:calc(36*var(--u))}
+.links{display:flex;gap:calc(22*var(--u))}
+.links a{font-size:max(11px,calc(13.5*var(--u)));opacity:.85;min-height:24px;display:inline-flex;align-items:center;transition:opacity .2s}
+.links a:hover{opacity:1}
+.nav-r{margin-left:auto;display:flex;align-items:center;gap:calc(14*var(--u))}
+.search{width:calc(159*var(--u));height:calc(27*var(--u));min-height:24px;border:1px solid var(--ink-35);border-radius:99px;padding:0 calc(6*var(--u)) 0 calc(11*var(--u));display:flex;align-items:center;gap:calc(6*var(--u));font-size:max(11px,calc(12*var(--u)));color:var(--ink-60)}
+.search .t{flex:1;text-align:left;white-space:nowrap}
+.search svg{width:max(11px,calc(12*var(--u)));height:max(11px,calc(12*var(--u)))}
+kbd{font:max(11px,calc(9*var(--u)))/1.2 var(--mono);border:1px solid var(--ink-15);border-radius:4px;color:var(--ink-35);padding:1px 4px}
+.cur{height:calc(27*var(--u));min-height:24px;border:1px solid var(--ink-35);border-radius:99px;padding:0 calc(10*var(--u));display:flex;align-items:center;gap:6px;font:max(11px,calc(10.5*var(--u))) var(--mono)}
+.cur svg{width:8px;height:8px}
+.ic{width:max(24px,calc(26*var(--u)));height:max(24px,calc(26*var(--u)));display:grid;place-items:center;position:relative}
+.ic svg{width:max(16px,calc(18*var(--u)));height:max(16px,calc(18*var(--u)))}
+.badge{position:absolute;top:-3px;right:-5px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--ink);color:#fff;font:11px/16px var(--mono);text-align:center;display:none}
+.badge.on{display:block}
+
+/* ---------- gallery ---------- */
+#gallery{position:fixed;inset:0;touch-action:none;cursor:grab}
+#gallery.dragging{cursor:grabbing}
+#gallery.hot{cursor:pointer}
+#gallery canvas{display:block;width:100%;height:100%;transition:opacity .3s}
+#veil{position:absolute;inset:0;background:var(--wall);pointer-events:none}
+
+.gui{position:fixed;inset:0;z-index:20;pointer-events:none;transition:opacity .3s,visibility 0s}
+body.paged .gui{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.gui button,.gui a{pointer-events:auto}
+.ml{display:flex;overflow:hidden}
+.ml>*{display:block}
+body.pre .ml>*{translate:0 105%}
+body.pre .nav>*{opacity:0}
+
+.arrows{position:absolute;left:calc(27*var(--u));top:calc(262*var(--u));display:flex;flex-direction:column;gap:calc(10*var(--u))}
+.arrows button{width:max(32px,calc(50*var(--u)));height:max(32px,calc(50*var(--u)));border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:background .25s,color .25s}
+.arrows button:hover{background:var(--ink);color:var(--wall)}
+.arrows svg{width:max(14px,calc(20*var(--u)));height:max(14px,calc(20*var(--u)))}
+.hint{position:absolute;right:calc(27*var(--u));bottom:calc(229*var(--u));text-align:right;font:max(11px,calc(10*var(--u)))/1.65 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.hint .ml{justify-content:flex-end}
+.toggle{position:absolute;right:calc(29*var(--u));bottom:calc(174*var(--u));display:flex;gap:calc(2*var(--u));padding:calc(2*var(--u));border:1px solid var(--ink-35);border-radius:99px}
+.toggle button{height:max(24px,calc(22*var(--u)));padding:0 calc(14*var(--u));border-radius:99px;font:max(11px,calc(9.5*var(--u))) var(--mono);letter-spacing:.12em;transition:background .25s,color .25s}
+.toggle button.on{background:var(--toggle);color:var(--toggle-ink)}
+.cap{position:absolute;left:calc(25*var(--u));bottom:calc(30*var(--u))}
+.kick{width:max-content;margin:0 0 calc(10*var(--u)) calc(3*var(--u));font:max(11px,calc(11.5*var(--u))) var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.hrow{position:relative}
+.hmask{padding-top:0}
+#h1{padding-top:.2em}
+#h1{display:inline-block;font:600 calc(170*var(--u))/.82 var(--cond);letter-spacing:.005em;white-space:nowrap;transform:scaleX(.855);transform-origin:0 100%}
+#h1 .br{display:none}
+.lnk{position:absolute;bottom:0;left:0}
+.lnk a{display:inline-flex;align-items:center;min-height:24px;font:max(11px,calc(11*var(--u))) var(--mono);letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:calc(2*var(--u));margin-bottom:calc(9*var(--u));white-space:nowrap}
+.pill{position:fixed;left:0;top:0;z-index:25;background:var(--pill);color:var(--pill-ink);font:max(11px,calc(10*var(--u))) var(--mono);letter-spacing:.14em;padding:calc(7*var(--u)) calc(13*var(--u));border-radius:99px;opacity:0;pointer-events:none;transition:opacity .12s;white-space:nowrap;translate:-50% -50%}
+.pill.on{opacity:1}
+
+/* ---------- print page ---------- */
+#page,#list{position:fixed;inset:0;background:var(--page);overflow-y:auto;overflow-x:hidden;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+#page{z-index:15}#list{z-index:14}
+#page.show,#list.show{opacity:1;visibility:visible;transition:opacity .3s}
+.pwrap{padding-top:calc(96*var(--w));display:grid;grid-template-columns:calc(712*var(--w)) calc(638*var(--w))}
+.stick{position:sticky;top:calc(96*var(--w));padding-left:calc(184*var(--w));width:calc(544*var(--w))}
+.pimg{width:calc(360*var(--w));aspect-ratio:3/4.08;box-shadow:0 0 0 calc(10*var(--w)) var(--mat),0 calc(2*var(--w)) calc(10*var(--w)) calc(10*var(--w)) rgba(58,53,80,.06)}
+.pmeta{width:calc(360*var(--w));margin-top:calc(34*var(--w));display:flex;align-items:center;justify-content:space-between;font:max(11px,calc(11*var(--w))) var(--mono)}
+.pmeta .vr{display:flex;align-items:center;gap:6px}
+.pmeta svg{width:max(14px,calc(17*var(--w)));height:max(14px,calc(17*var(--w)))}
+.pmeta button{min-width:24px;min-height:24px;display:grid;place-items:center}
+.reveal{opacity:0;transition:opacity .15s}
+.reveal.in{opacity:1}
+.pright{padding-bottom:calc(20*var(--w))}
+#ptitle{font:600 calc(46*var(--w))/1.12 var(--cond);text-transform:uppercase}
+#partist{font:italic 400 max(11px,calc(19*var(--w))) var(--serif);margin-top:calc(6*var(--w))}
+#pdesc{font-size:max(11px,calc(14.5*var(--w)));line-height:1.55;color:var(--ink-60);max-width:calc(560*var(--w));margin-top:calc(18*var(--w))}
+#pprice{font:max(11px,calc(15*var(--w))) var(--mono);margin-top:calc(18*var(--w))}
+.tax{font:max(11px,calc(10*var(--w))) var(--mono);color:var(--ink-60);margin-top:calc(24*var(--w))}
+.og{margin-top:calc(21*var(--w))}
+.og .lab{font:max(11px,calc(10*var(--w))) var(--mono);text-transform:uppercase;letter-spacing:.1em;margin-bottom:calc(10*var(--w))}
+.og .lab span{color:var(--ink-60);text-transform:none;letter-spacing:.02em;margin-left:6px}
+.chips{display:flex;flex-wrap:wrap;gap:calc(13*var(--w))}
+.chip{height:max(28px,calc(32*var(--w)));padding:0 calc(14*var(--w));border:1px solid var(--ink-35);font:max(11px,calc(10.5*var(--w))) var(--mono);transition:background .15s,border-color .15s}
+.chip.on{background:var(--chip-on);color:var(--chip-ink);border-color:var(--chip-on)}
+.fchip{width:calc(121*var(--w));height:calc(126*var(--w));padding:0;border:1px solid var(--ink-15);background:rgba(255,255,255,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(10*var(--w))}
+.fchip.on{background:var(--chip-on);border-color:var(--chip-on)}
+.fchip .ft{display:block;width:calc(38*var(--w));aspect-ratio:3/4}
+.fchip .ft.classic{box-shadow:0 0 0 calc(4*var(--w)) #C99A63}
+.fchip .ft.canvas{box-shadow:0 0 0 calc(5*var(--w)) #1d1b24}
+.fchip .fl{font:max(11px,calc(9.5*var(--w))) var(--mono)}
+.buy{display:flex;gap:calc(26*var(--w));margin-top:calc(42*var(--w))}
+.qty{width:calc(100*var(--w));min-width:90px;height:calc(50*var(--w));min-height:44px;border:1px solid var(--ink-35);display:flex;align-items:center;justify-content:space-between;padding:0 calc(6*var(--w));font:max(11px,calc(13*var(--w))) var(--mono)}
+.qty button{width:max(24px,calc(24*var(--w)));height:max(24px,calc(24*var(--w)))}
+.add,.checkout{flex:1;height:calc(50*var(--w));min-height:44px;background:var(--accent);color:var(--accent-ink);font:500 max(11px,calc(16*var(--w))) var(--cond);letter-spacing:.12em;transition:background .2s}
+.add:hover,.checkout:hover{background:var(--add-hover)}
+a.add{display:flex;align-items:center;justify-content:center}
+.acc{margin-top:calc(36*var(--w));border-top:1px solid var(--ink-35)}
+.acc>div{border-bottom:1px solid var(--ink-35)}
+.acc .ah{width:100%;height:max(32px,calc(40*var(--w)));display:flex;align-items:center;justify-content:space-between;font-size:max(11px,calc(15*var(--w)))}
+.acc .ah i{font:normal max(11px,calc(14*var(--w))) var(--mono);transition:transform .3s}
+.acc .open .ah i{transform:rotate(45deg)}
+.acc .ab{height:0;overflow:hidden;transition:height .3s}
+.acc .ab p{font-size:max(11px,calc(14*var(--w)));line-height:1.55;color:var(--ink-60);padding-bottom:calc(14*var(--w));max-width:calc(560*var(--w))}
+.band{margin-top:calc(70*var(--w));background:var(--band);padding:calc(36*var(--w)) 0 calc(80*var(--w)) calc(48*var(--w))}
+.band h3,.lhead{font:600 calc(38*var(--w))/1 var(--cond);text-transform:uppercase;margin-left:calc(-15*var(--w))}
+.band h3{margin-left:0}
+.crow{display:flex;gap:calc(87*var(--w));margin-top:calc(34*var(--w))}
+.card{display:block;width:calc(168*var(--w));text-align:left;flex:none}
+.card .ci{display:block;width:100%;aspect-ratio:3/4;box-shadow:0 0 0 calc(7*var(--w)) var(--mat);transition:translate .35s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ci{translate:0 calc(-4*var(--w))}
+.card .ct{display:block;font:500 max(11px,calc(14*var(--w))) var(--serif);margin-top:calc(16*var(--w))}
+.card .ca{display:block;font:italic max(11px,calc(13.5*var(--w))) var(--serif);margin-top:2px}
+.card .cp{display:block;font:max(11px,calc(11*var(--w))) var(--mono);margin-top:4px}
+#list{padding:calc(110*var(--w)) calc(48*var(--w)) calc(80*var(--w))}
+#list .lhead{margin-left:0}
+.lgrid{display:flex;flex-wrap:wrap;column-gap:calc(87*var(--w));row-gap:calc(46*var(--w));margin-top:calc(40*var(--w))}
+.flyer{position:fixed;z-index:16;pointer-events:none;transform-origin:0 0;background-repeat:no-repeat}
+
+/* ---------- drawer ---------- */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:calc(387*var(--w));min-width:300px;z-index:40;background:var(--drawer);padding:calc(28*var(--w)) calc(28*var(--w)) calc(28*var(--w)) calc(32*var(--w));display:flex;flex-direction:column;transform:translateX(101%);transition:transform .45s cubic-bezier(.1,.85,.2,1);box-shadow:-10px 0 40px rgba(30,27,26,.08)}
+.drawer.open{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between}
+.dh h3{font:600 max(20px,calc(26*var(--w)))/1 var(--cond)}
+.dh button{width:32px;height:32px;display:grid;place-items:center;font-size:22px}
+.items{flex:1;overflow-y:auto;margin-top:calc(24*var(--w))}
+.empty{font:max(11px,calc(11*var(--w))) var(--mono);letter-spacing:.12em;text-align:center;margin-top:calc(120*var(--w))}
+.item{display:flex;gap:calc(14*var(--w));padding:calc(14*var(--w)) 0;border-bottom:1px solid var(--ink-15)}
+.item.enter{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(calc(6*var(--w)))}to{opacity:1;transform:none}}
+.item .th{width:calc(66*var(--w));min-width:56px;aspect-ratio:3/4;flex:none;box-shadow:0 0 0 3px var(--mat)}
+.item .in{flex:1;min-width:0}
+.item .t{font:500 max(11px,calc(14*var(--w))) var(--serif)}
+.item .a{font:italic max(11px,calc(13*var(--w))) var(--serif)}
+.item .s{font:max(11px,calc(11*var(--w))) var(--mono);color:var(--ink-60);margin-top:4px}
+.item .row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.item .st{display:flex;align-items:center;gap:8px;font:max(11px,calc(12*var(--w))) var(--mono);border:1px solid var(--ink-35);padding:0 4px}
+.item .st button,.item .del{min-width:24px;min-height:24px;display:grid;place-items:center}
+.item .del svg{width:15px;height:15px}
+.item .pr{font:max(11px,calc(12*var(--w))) var(--mono)}
+.df{border-top:1px solid var(--ink);padding-top:calc(16*var(--w))}
+.sub{display:flex;justify-content:space-between;font:max(11px,calc(13*var(--w))) var(--mono);margin-bottom:calc(16*var(--w))}
+.checkout{width:100%;font-size:max(11px,calc(17*var(--w)))}
+
+/* ---------- small screens ---------- */
+@media (max-width:819px),(orientation:portrait) and (max-width:1100px),(orientation:landscape) and (max-height:500px){
+  .nav{height:52px;padding:0 16px}
+  .logo{font-size:19px}
+  .links,.search,.cur,.ic.acc-i,.ic.fav-i{display:none}
+  .ic.bag-i{width:32px;height:32px}
+  .ic.bag-i svg{width:20px;height:20px}
+  .hint{top:62px;left:16px;right:16px;bottom:auto;text-align:left;font-size:11px}
+  .hint .ml{justify-content:flex-start}
+  .cap{left:14px;bottom:100px;right:14px}
+  .kick{font-size:11px;margin:0 0 8px 2px}
+  #h1{font-size:min(23.5vw,19vh);line-height:.84;white-space:nowrap}
+  #h1 .br{display:inline}
+  .lnk{position:static;display:flex;margin-top:12px}
+  .lnk a{margin-bottom:0}
+  .arrows{left:16px;bottom:24px;top:auto;flex-direction:row;gap:10px}
+  .arrows button{width:44px;height:44px}
+  .arrows svg{width:18px;height:18px}
+  .toggle{right:16px;bottom:30px;gap:2px;padding:2px}
+  .toggle button{height:26px;padding:0 12px;font-size:11px}
+  .pill{font-size:11px;padding:8px 14px}
+
+  .pwrap{padding:64px 20px 0;display:block;max-width:680px;margin:0 auto}
+  .stick{position:static;padding:0;width:auto}
+  .pimg{width:100%;max-width:420px;margin:8px auto 0;box-shadow:0 0 0 8px var(--mat),0 2px 10px 10px rgba(58,53,80,.06)}
+  .pmeta{width:100%;max-width:420px;margin:30px auto 28px;font-size:11px}
+  #ptitle{font-size:36px}
+  #partist{font-size:18px}
+  #pdesc{font-size:14.5px;max-width:none}
+  .og .lab{font-size:11px}
+  .chips{gap:8px}
+  .chip{height:36px;font-size:11px;padding:0 12px}
+  .fchip{width:min(calc((100vw - 60px) / 3),190px);height:118px;gap:10px}
+  .fchip .ft{width:38px}
+  .acc .ah{height:46px;font-size:15px}
+  .acc .ab p{max-width:none}
+  .band{padding:30px 0 60px max(20px,calc((100vw - 640px) / 2))}
+  .band h3,.lhead{font-size:30px}
+  .crow{gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 20px 10px 8px;margin-left:-8px}
+  .crow .card{width:150px;scroll-snap-align:start}
+  #list{padding:84px 20px 60px}
+  .lgrid{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;row-gap:36px;padding:0 7px}
+  .lgrid .card{width:100%}
+  .drawer{width:min(88vw,380px);min-width:0;padding:22px 20px}
+  .items{margin-top:16px}
+  .item{gap:14px;padding:14px 0}
+  .item .th{width:60px}
+  .empty{margin-top:100px}
+}
+@media (orientation:landscape) and (max-height:500px){
+  #h1{font-size:min(13vw,26vh)}
+  #h1 .br{display:none}
+  .cap{bottom:18px}
+  .hint{display:none}
+  .arrows{left:auto;right:16px;bottom:18px}
+  .toggle{top:60px;bottom:auto}
+}
+@media (min-width:1101px) and (orientation:portrait){#h1{font-size:calc(150*var(--u))}}
+body.red:not(.paged) .gui,body.red:not(.paged) .nav{--ink:#F6E3D4;--ink-35:rgba(246,227,212,.45);--ink-15:rgba(246,227,212,.2);--ink-60:rgba(246,227,212,.7);--wall:#6E1117;--toggle:#F6E3D4;--toggle-ink:#6E1117}
+.gui,.nav{color:var(--ink)}
+/* UI colours fade when entering / leaving the red room */
+.gui .ml>*,.hint,.kick,.lnk a,.logo,.cur,.ic{transition:color 1.2s ease,border-color 1.2s ease}
+.links a{transition:color 1.2s ease,opacity .2s}
+.arrows button,.toggle,.toggle button{transition:background-color 1.2s ease,color 1.2s ease,border-color 1.2s ease}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
 </head>
-<body>
+<body class="pre">
 
-<!--
-  IMAGE SLOTS — assets/images/*.jpg are stock example photos for now.
-  Replace them with your own: just overwrite the same filename in
-  /assets/images/ (same name, same folder) and this page updates
-  automatically — no HTML/CSS edits needed. Each .ph <div> below is
-  tagged with a data-slot naming its file:
-    hero.jpg              – big hero photo behind the top panel
-    profile.jpg            – your photographer headshot (side panel + about card)
-    portfolio-1..6.jpg     – the 6 category tiles (Portraits, Fashion, Landscape, Wildlife, Weddings, Commercial)
-    guest-1..3.jpg         – small avatar stack bottom-left of the hero
--->
+<header class="nav">
+  <a class="logo" href="#" data-go="gallery">V &amp; H</a>
+  <nav class="links">
+    <a href="#" data-go="gallery">Phòng ảnh</a><a href="#" data-go="list">Album</a><a href="#" data-info="0">Lễ cưới</a><a href="#" data-info="1">Gia đình</a>
+  </nav>
+  <div class="nav-r">
+    <span class="cur">27 · 05 · 2026</span>
+    <a class="ic fav-i" href="https://maps.google.com/?q=Promes+Center+Vietnam" target="_blank" rel="noopener" aria-label="Chỉ đường"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.3"/></svg></a>
+  </div>
+</header>
 
-<div class="page-shell">
-  <div class="container">
+<main id="gallery"><div id="veil"></div></main>
 
-    <section class="hero-panel">
-      <div class="ph hero-panel__bg" data-slot="hero.jpg" style="background-image:url('assets/images/hero.jpg');background-size:cover;background-position:center;" role="img" aria-label="Jude photographing by the lake"></div>
-      <div class="hero-panel__scrim"></div>
-
-      <div class="hero-topbar">
-        <a href="index.html" class="hero-logo">
-          <span class="hero-logo__mark">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l1-2h8l1 2h3v11H4z"/><circle cx="12" cy="13" r="3"/></svg>
-          </span>
-          JUDE
-        </a>
-        <div class="hero-actions">
-          <a class="hero-icon-btn" href="#" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
-          </a>
-          <button class="hero-icon-btn" aria-label="Share">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"/><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"/></svg>
-          </button>
-          <button class="hero-icon-btn side-toggle" id="sideToggle" aria-label="Open menu" aria-expanded="false" aria-controls="sidePanel">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="hero-content">
-        <ul class="hero-facts">
-          <li>
-            <span class="fact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
-            Hey, I'm Jude
-          </li>
-          <li>
-            <span class="fact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
-            Cape Town, South Africa
-          </li>
-        </ul>
-        <h1>Capturing Real Moments</h1>
-        <div class="hero-footrow">
-          <div class="avatar-stack" aria-hidden="true">
-            <span class="avatar"><div class="ph" data-slot="guest-1.jpg" style="background-image:url('assets/images/guest-1.jpg');background-size:cover;background-position:center;"></div></span>
-            <span class="avatar"><div class="ph tone-2" data-slot="guest-2.jpg" style="background-image:url('assets/images/guest-2.jpg');background-size:cover;background-position:center;"></div></span>
-            <span class="avatar"><div class="ph tone-3" data-slot="guest-3.jpg" style="background-image:url('assets/images/guest-3.jpg');background-size:cover;background-position:center;"></div></span>
-            <span class="avatar-more">100+</span>
-          </div>
-          <a href="#portfolio" class="hero-location">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            View Portfolio
-          </a>
-        </div>
-      </div>
-
-      <div class="side-panel__backdrop" id="sideBackdrop" data-open="false"></div>
-      <nav class="side-panel" id="sidePanel" data-open="false" aria-label="Primary">
-        <button class="hero-icon-btn side-panel__close" id="sideClose" aria-label="Close menu">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
-        </button>
-
-        <div class="side-profile">
-          <span class="avatar"><div class="ph" data-slot="profile.jpg" style="background-image:url('assets/images/profile.jpg');background-size:cover;background-position:center;"></div></span>
-          <div>
-            <strong>Jude</strong>
-            <span>Wedding &amp; Portrait Photographer</span>
-          </div>
-        </div>
-
-        <div>
-          <p class="side-nav-label">Browse</p>
-          <div class="side-nav">
-            <ul>
-              <li><a href="index.html" class="is-active">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/></svg>
-                Home
-              </a></li>
-              <li><a href="#portfolio">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-                Portfolio
-                <span class="count">24</span>
-              </a></li>
-              <li><a href="detail.html">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-                Wedding Stories
-              </a></li>
-              <li><a href="#about">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
-                About
-              </a></li>
-              <li><a href="#footer">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg>
-                Contact
-              </a></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="side-search">
-          <label class="visually-hidden" for="siteSearch">Search photos</label>
-          <input id="siteSearch" type="search" placeholder="Search photos..." />
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        </div>
-      </nav>
-    </section>
-
-    <section class="card-section" id="portfolio">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Explore My Work</p>
-          <h2>Recent Portfolio</h2>
-        </div>
-        <a href="detail.html" class="view-all">View All Portfolio
-          <span class="badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </span>
-        </a>
-      </div>
-
-      <div class="card-grid">
-        <div class="photo-card">
-          <a class="photo-card__link" href="detail.html">
-            <div class="ph" data-slot="portfolio-1.jpg" style="background-image:url('assets/images/portfolio-1.jpg');background-size:cover;background-position:center;"></div>
-            <div class="photo-card__scrim"></div>
-            <div class="photo-card__body"><h3>Portraits</h3><span>18 photos</span></div>
-          </a>
-          <button type="button" class="photo-card__like" data-liked="false" aria-label="Like Portraits">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-            <span class="like-count">134</span>
-          </button>
-        </div>
-        <div class="photo-card">
-          <a class="photo-card__link" href="detail.html">
-            <div class="ph tone-2" data-slot="portfolio-2.jpg" style="background-image:url('assets/images/portfolio-2.jpg');background-size:cover;background-position:center;"></div>
-            <div class="photo-card__scrim"></div>
-            <div class="photo-card__body"><h3>Fashion</h3><span>12 photos</span></div>
-          </a>
-          <button type="button" class="photo-card__like" data-liked="false" aria-label="Like Fashion">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-            <span class="like-count">88</span>
-          </button>
-        </div>
-        <div class="photo-card">
-          <a class="photo-card__link" href="detail.html">
-            <div class="ph tone-3" data-slot="portfolio-3.jpg" style="background-image:url('assets/images/portfolio-3.jpg');background-size:cover;background-position:center;"></div>
-            <div class="photo-card__scrim"></div>
-            <div class="photo-card__body"><h3>Landscape</h3><span>27 photos</span></div>
-          </a>
-          <button type="button" class="photo-card__like" data-liked="false" aria-label="Like Landscape">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-            <span class="like-count">212</span>
-          </button>
-        </div>
-        <div class="photo-card">
-          <a class="photo-card__link" href="detail.html">
-            <div class="ph tone-4" data-slot="portfolio-4.jpg" style="background-image:url('assets/images/portfolio-4.jpg');background-size:cover;background-position:center;"></div>
-            <div class="photo-card__scrim"></div>
-            <div class="photo-card__body"><h3>Wildlife</h3><span>9 photos</span></div>
-          </a>
-          <button type="button" class="photo-card__like" data-liked="false" aria-label="Like Wildlife">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-            <span class="like-count">47</span>
-          </button>
-        </div>
-        <div class="photo-card">
-          <a class="photo-card__link" href="detail.html">
-            <div class="ph tone-2" data-slot="portfolio-5.jpg" style="background-image:url('assets/images/portfolio-5.jpg');background-size:cover;background-position:center;"></div>
-            <div class="photo-card__scrim"></div>
-            <div class="photo-card__body"><h3>Weddings</h3><span>34 photos</span></div>
-          </a>
-          <button type="button" class="photo-card__like" data-liked="false" aria-label="Like Weddings">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-            <span class="like-count">340</span>
-          </button>
-        </div>
-        <div class="photo-card">
-          <a class="photo-card__link" href="detail.html">
-            <div class="ph tone-3" data-slot="portfolio-6.jpg" style="background-image:url('assets/images/portfolio-6.jpg');background-size:cover;background-position:center;"></div>
-            <div class="photo-card__scrim"></div>
-            <div class="photo-card__body"><h3>Commercial</h3><span>15 photos</span></div>
-          </a>
-          <button type="button" class="photo-card__like" data-liked="false" aria-label="Like Commercial">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-            <span class="like-count">61</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <section class="about-strip" id="about">
-      <div class="about-card">
-        <span class="about-card__avatar"><div class="ph" data-slot="profile.jpg" style="background-image:url('assets/images/profile.jpg');background-size:cover;background-position:center;"></div></span>
-        <div class="about-card__body">
-          <p class="eyebrow">About Me</p>
-          <h2>Hi, I'm Jude</h2>
-          <p>Photography found me years ago and it changed the way I see the world. It's more than taking pictures — it's about preserving memories, telling stories and connecting with people.</p>
-        </div>
-        <div class="about-stats">
-          <div class="stat"><strong>12+</strong><span>Years</span></div>
-          <div class="stat"><strong>28</strong><span>Countries</span></div>
-          <div class="stat"><strong>100+</strong><span>Awards</span></div>
-        </div>
-      </div>
-    </section>
+<div class="gui" id="gui">
+  <div class="arrows">
+    <button id="prev" aria-label="Ảnh trước"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <button id="next" aria-label="Ảnh sau"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+  <div class="hint">
+    <span class="ml"><span id="h1l">Cuộn hoặc kéo để dạo quanh</span></span>
+    <span class="ml"><span id="h2l">Bấm vào một bức ảnh để xem gần</span></span>
+  </div>
+  <div class="toggle">
+    <button class="on" data-go="gallery">PHÒNG ẢNH</button><button data-go="list">ALBUM</button>
+  </div>
+  <div class="cap">
+    <span class="ml kick"><span>Wedding · 27 · 05 · 2026 · Promes Center</span></span>
+    <div class="hrow" id="hrow">
+      <span class="ml hmask"><h1 id="h1">VŨ &amp; HÀ</h1></span>
+      <span class="ml lnk" id="lnk"><a href="#" data-go="list">Xem tất cả ảnh →</a></span>
+    </div>
   </div>
 </div>
+<div class="pill" id="pill">MỞ ẢNH</div>
 
-<footer class="site-footer" id="footer">
-  <div class="container">
-    <span class="site-footer__mark">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l1-2h8l1 2h3v11H4z"/><circle cx="12" cy="13" r="3"/></svg>
-    </span>
-    <p>Capture, cherish and share your story with the people you love.</p>
-    <div class="site-footer__social">
-      <a class="hero-icon-btn" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
-      <a class="hero-icon-btn" href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 15 12 10 15" fill="currentColor" stroke="none"/></svg></a>
-      <a class="hero-icon-btn" href="mailto:hello@judephotography.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
-    </div>
-    <div class="site-footer__bottom">
-      <span>© 2026 Jude Photographer</span>
-      <span>Cape Town, South Africa</span>
+<section id="page" aria-label="Ảnh">
+  <div class="pwrap">
+    <div class="pleft"><div class="stick">
+      <div class="pimg" id="pimg"></div>
+      <div class="pmeta reveal"><span id="pnum">No.01</span><span class="vr"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></svg>Quang Vũ &amp; Hải Hà</span><span>27.05.2026</span></div>
+    </div></div>
+    <div class="pright reveal">
+      <h2 id="ptitle"></h2>
+      <p id="partist"></p>
+      <p id="pdesc"></p>
+      <p id="pprice">Thứ Tư · 27 · 05 · 2026 · 10h30</p>
+      <p class="tax">Promes Center — sảnh tiệc tầng 3 Peony</p>
+      <div class="buy">
+        <a class="add" href="https://maps.google.com/?q=Promes+Center+Vietnam" target="_blank" rel="noopener">CHỈ ĐƯỜNG →</a>
+      </div>
+      <div class="acc" id="acc"></div>
     </div>
   </div>
-</footer>
+  <div class="band reveal"><h3>Thêm khoảnh khắc</h3><div class="crow" id="crow"></div></div>
+</section>
 
-<script src="js/main.js"></script>
+<section id="list" aria-label="Album">
+  <h2 class="lhead">Vũ &amp; Hà — Album</h2>
+  <div class="lgrid" id="lgrid"></div>
+</section>
+
+<script type="module">
+import * as THREE from 'three';
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MQ = matchMedia('(max-width: 819px), (orientation: portrait) and (max-width: 1100px), (orientation: landscape) and (max-height: 500px)');
+const small = () => MQ.matches;
+const portraitSmall = () => small() && innerHeight > innerWidth;
+
+/* ---------------- assets ---------------- */
+/* nine photos, served as WebP through wsrv.nl (sends Access-Control-Allow-Origin: *) */
+const PHOTOS = ['r2KHzp1P/DSC04137.jpg', 'yBh5My9M/DSC03654.jpg', 'fYLGGtqh/DSC02404.jpg', 'k6cKymgs/DSC04528.jpg',
+  'YB8gyS4y/DSC03950.jpg', 'bj5rQ41N/DSC04442.jpg', 'rKF1X9cZ/DSC04326.jpg', '7d0QTdNF/DSC02830.jpg', 'x81Yx3yS/DSC04204.jpg',
+  // red-toned set (second half of the ring)
+  '1GWg5HhL/DSC03069.jpg', 'n8KVQ0L6/DSC03422.jpg', 'cXvk39dz/DSC03397.jpg', 'j9620ks8/DSC03382.jpg', '27BxSbkQ/DSC03156.jpg', 'JFxzQnJb/DSC03140.jpg'];
+const img = (i, w, q = 80) => `https://wsrv.nl/?url=i.ibb.co/${PHOTOS[i]}&w=${w}&output=webp&q=${q}`;
+const FOCUS_Y = 0.25; // like object-position: center 25%
+const TAIL = ' Ảnh cưới Quang Vũ & Hải Hà — 27.05.2026, Promes Center.';
+const COUPLE = 'Quang Vũ & Hải Hà';
+const P = [
+  ['Khu vườn xanh', 65, 'Hai người đứng giữa vòm lá xanh, váy cưới trắng trải dài trên lối gỗ.'],
+  ['Bên hiên nắng', 60, 'Nắng sớm trên hiên trắng, chú rể và cô dâu cùng nhìn về một phía.'],
+  ['Bó hoa trắng', 60, 'Bó hoa trắng trên tay, nụ cười rạng rỡ trên nền studio sáng.'],
+  ['Nụ cười tinh nghịch', 65, 'Một khoảnh khắc vui đùa, tay giơ cao và ánh mắt cười.'],
+  ['Lời hứa', 55, 'Khoảnh khắc lặng yên trước ngày về chung một nhà.'],
+  ['Ánh chiều', 60, 'Ánh chiều dịu nhẹ phủ lên tà váy và nụ cười.'],
+  ['Tay trong tay', 55, 'Hai bàn tay nắm chặt, bước cùng nhau trên một con đường.'],
+  ['Khoảnh khắc', 65, 'Một ánh nhìn trao nhau, đủ để nhớ mãi.'],
+  ['Mãi bên nhau', 60, 'Bức ảnh khép lại câu chuyện và mở ra một hành trình mới.'],
+  ['Sắc đỏ', 0, 'Gam đỏ thắm của ngày vui, ấm áp và rực rỡ.', 1],
+  ['Hồng phúc', 0, 'Sắc đỏ may mắn, gửi gắm lời chúc trăm năm hạnh phúc.', 1],
+  ['Song hỷ', 0, 'Niềm vui nhân đôi trong khung hình đỏ thắm.', 1],
+  ['Đỏ thắm', 0, 'Một khoảnh khắc nồng nàn giữa không gian đỏ.', 1],
+  ['Duyên lành', 0, 'Duyên lành se đôi, ánh mắt trao nhau dịu dàng.', 1],
+  ['Trăm năm', 0, 'Lời hẹn trăm năm, khép lại căn phòng đỏ.', 1],
+].map(([title, price, d, red]) => ({ title, artist: COUPLE, year: '27.05.2026', price, red: !!red, desc: d + TAIL }));
+const num = i => String(i + 1).padStart(2, '0');
+
+/* DOM image: cover-fit, upper-centre focus */
+function paint(el, i) {
+  const big = el.offsetWidth > 260;
+  el.style.backgroundImage = `url("${img(i, big ? 1000 : 500)}")`;
+  el.style.backgroundRepeat = 'no-repeat';
+  el.style.backgroundSize = 'cover';
+  el.style.backgroundPosition = `center ${FOCUS_Y * 100}%`;
+}
+function setCrop(el, i) { el.dataset.crop = i; paint(el, i); }
+
+/* ---------------- renderer ---------------- */
+const R = 18, RIN = 12.2, H = 6.2, PW = 1.36, PH = 1.36 * 763 / 567, PY = 1.95, STEP = Math.PI * 2 / 36, TAU = Math.PI * 2;
+/* the ring is split in two: cream (first half of the walk) and red (second half) */
+const D0 = 0.14;
+const mod = (x, m) => ((x % m) + m) % m;
+const fwd = a => mod(D0 - a, TAU);   // distance walked forward from the start to angle a
+const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+// which part of the ring belongs to the red room (short soft edge, only used as a mask)
+const redness = a => { const f = fwd(a); return sstep(Math.PI - .12, Math.PI + .12, f) * (1 - sstep(TAU - .35, TAU - .08, f)); };
+const CREAM = new THREE.Color('#F7F1E6'), RED_BG = new THREE.Color('#6E1117');
+/* "keyframe" colour change: the room stays cream while you approach; once the camera passes the
+   trigger point the whole red room fades in over FADE seconds (and fades back when you leave). */
+const FADE = 1.8, ENTER_F = Math.PI - .35, EXIT_BACK_F = Math.PI - .6, EXIT_END_F = TAU - .45;
+let redK = 0, redT = 0, redOn = false;  // redT: linear 0..1 timeline, redK: eased value used for colours
+const tinted = [];
+function tint(geo, mul) {   // vertex colours = 1 + (mul - 1) * zoneMask * redK
+  const pos = geo.attributes.position, mask = new Float32Array(pos.count);
+  for (let k = 0; k < pos.count; k++) mask[k] = redness(Math.atan2(pos.getZ(k), pos.getX(k)));
+  const col = new THREE.BufferAttribute(new Float32Array(pos.count * 3).fill(1), 3);
+  geo.setAttribute('color', col);
+  tinted.push({ col, mask, mul });
+  return geo;
+}
+function applyRed(k) {
+  for (const { col, mask, mul } of tinted) {
+    const a = col.array;
+    for (let v = 0; v < mask.length; v++) {
+      const m = mask[v] * k;
+      a[v * 3] = 1 + (mul[0] - 1) * m; a[v * 3 + 1] = 1 + (mul[1] - 1) * m; a[v * 3 + 2] = 1 + (mul[2] - 1) * m;
+    }
+    col.needsUpdate = true;
+  }
+}
+function updateRed(dt) {
+  const f = fwd(cur.th);
+  if (!redOn && f >= ENTER_F && f < EXIT_END_F) redOn = true;
+  else if (redOn && (f < EXIT_BACK_F || f >= EXIT_END_F)) redOn = false;
+  const t = RM ? (redOn ? 1 : 0) : Math.min(1, Math.max(0, redT + (redOn ? dt : -dt) / FADE));
+  if (t === redT) return;
+  redT = t; redK = sstep(0, 1, t);
+  applyRed(redK);
+  // frames and halos of the red-room photos follow the same keyframe (black/white → gold/rose)
+  frameMatRed.color.lerpColors(FRAME_INK, FRAME_GOLD, redK);
+  haloMatRed.color.lerpColors(HALO_WHITE, HALO_ROSE, redK); haloMatRed.opacity = 1 - .55 * redK;
+  scene.background.lerpColors(CREAM, RED_BG, redK); scene.fog.color.copy(scene.background);
+  document.body.classList.toggle('red', redK > .5);
+}
+const gallery = $('#gallery');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+renderer.setSize(innerWidth, innerHeight);
+gallery.prepend(renderer.domElement);
+const ANISO = renderer.capabilities.getMaxAnisotropy();
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#F7F1E6');
+scene.fog = new THREE.Fog('#F7F1E6', 10, 46);
+const cam = new THREE.PerspectiveCamera(56, innerWidth / innerHeight, 0.05, 100);
+scene.add(new THREE.HemisphereLight(0xfffdf6, 0xe9cfa6, 1.55), new THREE.AmbientLight(0xfff6e6, 0.55));
+
+const canvasTex = c => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+function vgrad(stops) {
+  const c = document.createElement('canvas'); c.width = 4; c.height = 256;
+  const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
+  stops.forEach(([o, col]) => gr.addColorStop(o, col)); g.fillStyle = gr; g.fillRect(0, 0, 4, 256);
+  return canvasTex(c);
+}
+function rgrad(size, r0, stops) {
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const g = c.getContext('2d'), h = size / 2, gr = g.createRadialGradient(h, h, r0, h, h, h);
+  stops.forEach(([o, col]) => gr.addColorStop(o, col)); g.fillStyle = gr; g.fillRect(0, 0, size, size);
+  return canvasTex(c);
+}
+
+const outer = new THREE.Mesh(tint(new THREE.CylinderGeometry(R, R, H, 240, 1, true), [.6, .09, .11]),
+  new THREE.MeshBasicMaterial({ side: THREE.BackSide, vertexColors: true, map: vgrad([[0, '#EFE6D4'], [.2, '#F8F2E7'], [.6, '#F8F2E7'], [.86, '#F2EADB'], [1, '#E3D5BC']]) }));
+outer.position.y = H / 2; scene.add(outer);
+const inner = new THREE.Mesh(tint(new THREE.CylinderGeometry(RIN, RIN, H, 200, 1, true), [.54, .08, .1]),
+  new THREE.MeshBasicMaterial({ side: THREE.FrontSide, vertexColors: true, map: vgrad([[0, '#F1E8D8'], [.3, '#FBF7EF'], [.8, '#F7F1E6'], [1, '#E6D9C2']]) }));
+inner.position.y = H / 2; scene.add(inner);
+const floor = new THREE.Mesh(tint(new THREE.RingGeometry(0, R, 240, 10).rotateX(-Math.PI / 2), [.44, .07, .08]),
+  new THREE.MeshBasicMaterial({ vertexColors: true, map: rgrad(1024, 512 * RIN / R, [[0, '#D8C6A8'], [.55, '#E3D4BA'], [1, '#DCCBAF']]) }));
+scene.add(floor);
+const ceil = new THREE.Mesh(tint(new THREE.RingGeometry(0, R, 240, 10).rotateX(-Math.PI / 2), [.5, .08, .1]),
+  new THREE.MeshBasicMaterial({ color: '#F5EEE2', side: THREE.BackSide, vertexColors: true }));
+ceil.position.y = H; scene.add(ceil);
+
+/* shared print resources */
+const haloTex = rgrad(256, 0, [[0, 'rgba(255,255,255,0.95)'], [.35, 'rgba(255,255,255,0.95)'], [1, 'rgba(255,255,255,0)']]);
+const shadowTex = rgrad(256, 0, [[0, 'rgba(60,45,30,0.25)'], [.25, 'rgba(60,45,30,0.25)'], [1, 'rgba(60,45,30,0)']]);
+const haloMat = new THREE.MeshBasicMaterial({ map: haloTex, transparent: true, depthWrite: false });
+const shadowMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false });
+const frameMat = new THREE.MeshBasicMaterial({ color: '#1E1B1A' });
+const FRAME_INK = new THREE.Color('#1E1B1A'), FRAME_GOLD = new THREE.Color('#C9A96E');
+const HALO_WHITE = new THREE.Color('#FFFFFF'), HALO_ROSE = new THREE.Color('#FF9A86');
+// start in the cream state; updateRed() fades them with the room
+const haloMatRed = new THREE.MeshBasicMaterial({ map: haloTex, transparent: true, depthWrite: false, color: HALO_WHITE.clone(), opacity: 1 });
+const frameMatRed = new THREE.MeshBasicMaterial({ color: FRAME_INK.clone() });
+const haloGeo = new THREE.PlaneGeometry(2.1 * PW, 1.75 * PH), shadowGeo = new THREE.PlaneGeometry(1.25 * PW, 1.18 * PH);
+const frameGeo = new THREE.BoxGeometry(PW + .07, PH + .07, .06), printGeo = new THREE.PlaneGeometry(PW, PH);
+const LW = .92, LH = .92 * 260 / 640, labelGeo = new THREE.PlaneGeometry(LW, LH);
+const printMats = P.map(() => new THREE.MeshBasicMaterial({ color: '#EFE6D6' }));
+const labelCanvases = P.map(() => { const c = document.createElement('canvas'); c.width = 640; c.height = 260; return c; });
+const labelTex = labelCanvases.map(canvasTex);
+const labelMats = labelTex.map(t => new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
+
+const prints = [];      // {i, angle, wall, mesh}
+const outerSlots = [];  // index s -> record
+function makeGroup(i, angle, wall) {
+  const g = new THREE.Group();
+  const rad = wall === 'out' ? 17.98 : 12.22;
+  g.position.set(rad * Math.cos(angle), 0, rad * Math.sin(angle));
+  if (wall === 'out') g.lookAt(0, 0, 0); else g.lookAt(g.position.x * 2, 0, g.position.z * 2);
+  const red = P[i].red;
+  const halo = new THREE.Mesh(haloGeo, red ? haloMatRed : haloMat); halo.position.set(0, PY + .05, .005);
+  const sh = new THREE.Mesh(shadowGeo, shadowMat); sh.position.set(.05, PY - .06, .01);
+  const fr = new THREE.Mesh(frameGeo, red ? frameMatRed : frameMat); fr.position.set(0, PY, .045);
+  const pr = new THREE.Mesh(printGeo, printMats[i]); pr.position.set(0, PY, .077);
+  const lb = new THREE.Mesh(labelGeo, labelMats[i]); lb.position.set(-PW / 2 + .46, PY - PH / 2 - .42, .02);
+  halo.renderOrder = 1; sh.renderOrder = 2; lb.renderOrder = 3;
+  g.add(halo, sh, fr, pr, lb); scene.add(g);
+  const rec = { i, angle, wall, mesh: pr }; pr.userData.rec = rec; prints.push(rec);
+  return rec;
+}
+const CREAM_IDS = P.map((_, i) => i).filter(i => !P[i].red), RED_IDS = P.map((_, i) => i).filter(i => P[i].red);
+function layWall(n, angleOf, wall, off) {
+  let c = off, r = off;
+  [...Array(n).keys()].map(k => ({ k, a: angleOf(k) })).sort((p, q) => fwd(p.a) - fwd(q.a)).forEach(o => {
+    const i = redness(o.a) > .5 ? RED_IDS[r++ % RED_IDS.length] : CREAM_IDS[c++ % CREAM_IDS.length];
+    const rec = makeGroup(i, o.a, wall); if (wall === 'out') outerSlots[o.k] = rec;
+  });
+}
+layWall(36, s => s * STEP, 'out', 0);
+layWall(24, k => (k + .5) * TAU / 24, 'in', 4);
+const printMeshes = prints.map(p => p.mesh);
+
+/* art texture */
+let texReady = false, fontsReady = false;
+const loader = new THREE.TextureLoader(); loader.setCrossOrigin('anonymous');
+let loaded = 0;
+const oneLoaded = () => { if (++loaded === P.length) { texReady = true; maybeIntro(); } };
+P.forEach((_, i) => loader.load(img(i, 1000), t => {
+  // cover-fit the photo into the PW × PH plane
+  const ia = t.image.width / t.image.height, pa = PW / PH;
+  if (ia > pa) { t.repeat.set(pa / ia, 1); t.offset.set((1 - pa / ia) / 2, 0); }
+  else { const ry = ia / pa; t.repeat.set(1, ry); t.offset.set(0, (1 - ry) * (1 - FOCUS_Y)); }
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANISO; t.needsUpdate = true;
+  printMats[i].map = t; printMats[i].color.set(0xffffff); printMats[i].needsUpdate = true;
+  oneLoaded();
+}, undefined, oneLoaded));
+
+/* labels after fonts */
+Promise.all([
+  document.fonts.load('500 58px "Newsreader"', P.map(p => p.artist + p.title).join('')),
+  document.fonts.load('italic 400 54px "Newsreader"', P.map(p => p.title).join('')),
+  document.fonts.load('400 30px "DM Mono"', '0123456789.· PROMES'), document.fonts.load('600 40px "Oswald"'), document.fonts.ready,
+]).catch(() => {}).then(() => {
+  labelCanvases.forEach((c, i) => {
+    const g = c.getContext('2d'); g.clearRect(0, 0, 640, 260); g.fillStyle = '#1E1B1A'; g.textBaseline = 'alphabetic';
+    g.fillStyle = P[i].red ? '#F6E3D4' : '#1E1B1A';
+    g.font = '500 58px Newsreader, Georgia, serif'; g.fillText(P[i].artist, 30, 82);
+    g.font = 'italic 400 54px Newsreader, Georgia, serif'; g.fillText(P[i].title, 30, 150);
+    g.globalAlpha = .7; g.font = '400 30px "DM Mono", monospace'; g.fillText(`${P[i].year} · No.${num(i)}`, 30, 215); g.globalAlpha = 1;
+    labelTex[i].needsUpdate = true;
+  });
+  fontsReady = true; placeLink(); maybeIntro();
+});
+
+/* ---------------- camera poses ---------------- */
+const getD = () => portraitSmall() ? 0.14 + 0.9 * STEP : 0.14;
+const walkPose = th => portraitSmall() ? { th, r: 15.4, yaw: -.42, y: 1.90, pitch: -.10 } : { th, r: 15.6, yaw: -.30, y: 1.92, pitch: -.12 };
+function focusPose(rec, th) {
+  const ps = portraitSmall(), d = ps ? 5.2 : 4.26, y = ps ? PY - 1.05 : PY - .52;
+  return rec.wall === 'out' ? { th, r: R - d, yaw: Math.PI / 2, y, pitch: 0 } : { th, r: RIN + d, yaw: -Math.PI / 2, y, pitch: 0 };
+}
+const KEYS = ['th', 'r', 'yaw', 'y', 'pitch'];
+const q4 = t => 1 - (1 - t) ** 4, q2 = t => 1 - (1 - t) ** 2, c3 = t => 1 - (1 - t) ** 3, ex = t => t >= 1 ? 1 : 1 - 2 ** (-10 * t);
+const FOCUS_E = { th: q4, yaw: q2, r: c3, y: c3, pitch: c3 };
+const INTRO_E = { th: ex, yaw: ex, r: ex, y: ex, pitch: ex };
+
+let D = getD(), target = D, walkTh = D, mode = 'walk', focused = null, glide = null;
+let cur = walkPose(walkTh);
+const look = new THREE.Vector3();
+function apply(p) {
+  const ct = Math.cos(p.th), st = Math.sin(p.th), cy = Math.cos(p.yaw), sy = Math.sin(p.yaw);
+  cam.position.set(p.r * ct, p.y, p.r * st);
+  // dir = cos(yaw)*tangent + sin(yaw)*normal ; tangent=(sin th,0,-cos th), normal=(cos th,0,sin th)
+  look.set(cam.position.x + cy * st + sy * ct, p.y + p.pitch, cam.position.z - cy * ct + sy * st);
+  cam.lookAt(look);
+}
+function glideTo(to, dur, ease, done) { glide = { from: { ...cur }, to, t0: performance.now(), dur: RM ? 0 : dur, ease, done }; }
+function nearAngle(a, ref) { while (a - ref > Math.PI) a -= TAU; while (a - ref < -Math.PI) a += TAU; return a; }
+
+const hintA = $('#h1l'), hintB = $('#h2l');
+function setHint(f) {
+  hintA.textContent = f ? 'Bấm vào ảnh để mở' : 'Cuộn hoặc kéo để dạo quanh';
+  hintB.textContent = f ? 'Esc hoặc bấm ra ngoài để lùi lại' : 'Bấm vào một bức ảnh để xem gần';
+}
+function focusOn(rec) {
+  mode = 'focus'; focused = rec; setHint(true);
+  glideTo(focusPose(rec, nearAngle(rec.angle, cur.th)), 950, FOCUS_E);
+}
+function stepBack() {
+  if (mode !== 'focus') return;
+  mode = 'walk'; focused = null; setHint(false); hidePill();
+  walkTh = target = cur.th + D;
+  glideTo(walkPose(walkTh), 950, FOCUS_E);
+}
+function stepSlot(d) {
+  if (mode === 'focus') { stepBack(); return; }
+  target = (Math.round((target - D) / STEP) - d) * STEP + D;
+}
+
+/* ---------------- input ---------------- */
+let pageOpen = false, listOpen = false;
+const roomActive = () => !pageOpen && !listOpen;
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+function pick(x, y) {
+  ndc.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1);
+  ray.setFromCamera(ndc, cam);
+  const h = ray.intersectObjects(printMeshes, false)[0];
+  return h ? h.object.userData.rec : null;
+}
+gallery.addEventListener('wheel', e => {
+  e.preventDefault(); if (!roomActive()) return;
+  if (mode === 'focus') { stepBack(); return; }
+  const dy = e.deltaY * (e.deltaMode === 1 ? 33 : 1);
+  target += -dy * 0.0016;
+}, { passive: false });
+
+let down = null, hover = null, mouse = { x: 0, y: 0 };
+gallery.addEventListener('pointerdown', e => {
+  if (!roomActive()) return;
+  down = { x: e.clientX, y: e.clientY, t0: target, drag: false };
+  gallery.setPointerCapture(e.pointerId);
+});
+gallery.addEventListener('pointermove', e => {
+  mouse = { x: e.clientX, y: e.clientY };
+  if (down) {
+    const dx = e.clientX - down.x, dy = e.clientY - down.y;
+    if (!down.drag && Math.hypot(dx, dy) > 6) {
+      down.drag = true; gallery.classList.add('dragging');
+      if (mode === 'focus') stepBack();
+      down.t0 = target;
+    }
+    if (down.drag) {
+      const k = small() ? 0.0042 : 0.0022;
+      target = down.t0 + (Math.abs(dx) > Math.abs(dy) ? dx : dy) * k;
+    }
+    return;
+  }
+  if (e.pointerType === 'mouse') { hover = roomActive() ? pick(e.clientX, e.clientY) : null; gallery.classList.toggle('hot', !!hover); }
+});
+const endDrag = e => {
+  if (!down) return;
+  const wasDrag = down.drag; down = null; gallery.classList.remove('dragging');
+  if (wasDrag || !roomActive()) return;
+  const hit = pick(e.clientX, e.clientY);
+  if (mode === 'focus') {
+    if (hit && hit === focused) openPrint(hit.i, projRect(hit.mesh));
+    else if (hit) focusOn(hit);
+    else stepBack();
+  } else if (hit) focusOn(hit);
+};
+gallery.addEventListener('pointerup', endDrag);
+gallery.addEventListener('pointercancel', () => { down = null; gallery.classList.remove('dragging'); });
+gallery.addEventListener('pointerleave', () => { hover = null; gallery.classList.remove('hot'); });
+$('#prev').onclick = () => stepSlot(-1);
+$('#next').onclick = () => stepSlot(1);
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (roomActive()) stepBack();
+    return;
+  }
+  if (!roomActive() || !['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(e.key)) return;
+  e.preventDefault(); stepSlot(e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1);
+});
+
+/* projected screen rect of a print plane */
+const _v = new THREE.Vector3();
+function projRect(mesh) {
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+    _v.set(sx * PW / 2, sy * PH / 2, 0); mesh.localToWorld(_v); _v.project(cam);
+    const x = (_v.x + 1) / 2 * innerWidth, y = (1 - _v.y) / 2 * innerHeight;
+    x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+  }
+  return { left: x0, top: y0, width: x1 - x0, height: y1 - y0 };
+}
+
+/* pill */
+const pill = $('#pill');
+function hidePill() { pill.classList.remove('on'); }
+function updatePill() {
+  if (!roomActive() || mode !== 'focus' || !focused) { hidePill(); return; }
+  if (small()) {
+    if (glide) { hidePill(); return; }
+    const r = projRect(focused.mesh);
+    pill.style.transform = `translate(${r.left + r.width / 2}px,${r.top + r.height * .55}px)`; pill.classList.add('on');
+  } else if (hover === focused && !down) {
+    pill.style.transform = `translate(${mouse.x}px,${mouse.y}px)`; pill.classList.add('on');
+  } else hidePill();
+}
+
+/* ---------------- loop ---------------- */
+let last = performance.now(), coverT = 0;
+function frame(now) {
+  const dt = Math.min(.1, (now - last) / 1000); last = now;
+  if (glide) {
+    const t = glide.dur ? Math.min(1, (now - glide.t0) / glide.dur) : 1;
+    for (const k of KEYS) cur[k] = glide.from[k] + (glide.to[k] - glide.from[k]) * glide.ease[k](t);
+    if (t >= 1) { const g = glide; glide = null; g.done && g.done(); }
+  } else if (mode === 'walk') {
+    walkTh = RM ? target : walkTh + (target - walkTh) * (1 - Math.exp(-dt / .36));
+    cur = walkPose(walkTh);
+  }
+  apply(cur);
+  updateRed(dt);
+  updatePill();
+  if (roomActive() || now - coverT < 400) renderer.render(scene, cam);
+  requestAnimationFrame(frame);
+}
+apply(cur); renderer.render(scene, cam);
+requestAnimationFrame(frame);
+
+/* ---------------- resize ---------------- */
+const h1 = $('#h1'), hrow = $('#hrow'), lnk = $('#lnk');
+function placeLink() {
+  if (small()) { lnk.style.left = ''; return; }
+  const u = Math.min(innerWidth / 1440, innerHeight / 900);
+  lnk.style.left = (h1.getBoundingClientRect().right - hrow.getBoundingClientRect().left + 26 * u) + 'px';
+}
+function onResize() {
+  renderer.setSize(innerWidth, innerHeight);
+  cam.fov = innerWidth >= innerHeight ? 56 : 70; cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix();
+  const nd = getD(); target += nd - D; walkTh += nd - D; D = nd;
+  if (mode === 'walk' && !glide) cur = walkPose(walkTh);
+  if (mode === 'focus' && !glide && focused) cur = focusPose(focused, cur.th);
+  placeLink();
+}
+addEventListener('resize', onResize); onResize();
+
+/* ---------------- intro ---------------- */
+let introStarted = false;
+function maybeIntro() { if (!introStarted && texReady && fontsReady) startIntro(); }
+setTimeout(() => { if (!introStarted) startIntro(); }, 4000);
+function startIntro() {
+  introStarted = true;
+  $('#veil').animate([{ opacity: 1 }, { opacity: 0 }], { duration: RM ? 0 : 900, easing: 'ease-out', fill: 'forwards' });
+  const w = walkPose(walkTh);
+  cur = { ...w, th: w.th + .16, r: w.r - .35 };
+  glideTo(w, 1400, INTRO_E);
+  const lines = [...$$('.gui .ml>*')], navKids = [...$('.nav').children];
+  document.body.classList.remove('pre');
+  placeLink();
+  const ease = 'cubic-bezier(.2,.7,.2,1)';
+  lines.forEach((el, n) => el.animate([{ translate: '0 105%' }, { translate: '0 0' }], { duration: RM ? 0 : 1000, delay: RM ? 0 : 250 + n * 60, easing: ease, fill: 'backwards' }));
+  navKids.forEach((el, n) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: RM ? 0 : 1000, delay: RM ? 0 : 250 + (lines.length + n) * 60, easing: ease, fill: 'backwards' }));
+}
+
+/* ---------------- print page ---------------- */
+const page = $('#page'), list = $('#list'), pimg = $('#pimg');
+let current = 0, lastPrint = null, detailTimer = 0;
+
+const ACC = [
+  ['Thời gian & địa điểm', 'Thứ Tư, ngày 27 tháng 5 năm 2026, lúc 10h30. Sảnh tiệc tầng 3 Peony, Trung tâm Thương mại & Sự kiện Promes Center.'],
+  ['Gia đình', 'Chú rể Chu Quang Vũ — Mẹ: Lưu Thị Hồng Vân. Cô dâu Nguyễn Thị Hải Hà — Bố: Nguyễn Văn Toàn, Mẹ: Thân Thị Sen.'],
+  ['Lời cảm ơn', 'Tình cảm của quý vị là món quà vô giá đối với chúng tôi. Rất mong được đón tiếp quý vị trong ngày vui.'],
+];
+$('#acc').innerHTML = ACC.map(([h, b]) => `<div><button class="ah">${h}<i>+</i></button><div class="ab"><p>${b}</p></div></div>`).join('');
+$$('#acc .ah').forEach(btn => btn.onclick = () => {
+  const row = btn.parentElement, body = row.lastElementChild, open = !row.classList.contains('open');
+  row.classList.toggle('open', open);
+  body.style.height = open ? body.scrollHeight + 'px' : '0px';
+});
+
+const cardHTML = i => `<button class="card" data-i="${i}"><span class="ci"></span><span class="ct">${P[i].title}</span><span class="ca">${P[i].artist}</span><span class="cp">No.${num(i)}</span></button>`;
+function fillCards(root, ids) {
+  root.innerHTML = ids.map(cardHTML).join('');
+  $$('.card', root).forEach(c => setCrop($('.ci', c), +c.dataset.i));
+}
+fillCards($('#lgrid'), P.map((_, i) => i));
+
+function renderPage(i) {
+  current = i; const p = P[i];
+  $('#ptitle').textContent = p.title; $('#partist').textContent = p.artist;
+  $('#pdesc').textContent = p.desc; $('#pnum').textContent = `No.${num(i)}`;
+  setCrop(pimg, i);
+  const grp = P.map((_, k) => k).filter(k => P[k].red === p.red), at = grp.indexOf(i);
+  fillCards($('#crow'), [0, 1, 2, 3].map(n => grp[(at + n) % grp.length]));
+}
+function revealDetails() {
+  clearTimeout(detailTimer);
+  $$('.reveal', page).forEach(el => el.classList.remove('in'));
+  detailTimer = setTimeout(() => $$('.reveal', page).forEach(el => el.classList.add('in')), RM ? 0 : 1000);
+}
+function setPaged(on) { document.body.classList.toggle('paged', on); if (on) { coverT = performance.now(); hidePill(); } }
+function setToggle(which) { $$('.toggle button').forEach(b => b.classList.toggle('on', b.dataset.go === which)); }
+
+function flyFrom(src, i) {
+  pimg.style.visibility = 'hidden';
+  const r = pimg.getBoundingClientRect();
+  const dst = { left: r.left, top: r.top + (small() ? page.scrollTop : 0), width: r.width, height: r.height };
+  if (!src || RM) { pimg.style.visibility = ''; return; }
+  const f = document.createElement('div'); f.className = 'flyer';
+  Object.assign(f.style, { left: dst.left + 'px', top: dst.top + 'px', width: dst.width + 'px', height: dst.height + 'px' });
+  document.body.appendChild(f); paint(f, i);
+  const a = f.animate([
+    { transform: `translate(${src.left - dst.left}px,${src.top - dst.top}px) scale(${src.width / dst.width},${src.height / dst.height})` },
+    { transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.25,.75,.25,1)', fill: 'forwards' });
+  a.onfinish = () => { pimg.style.visibility = ''; f.remove(); };
+}
+function openPrint(i, src) {
+  lastPrint = i; renderPage(i);
+  pageOpen = true; listOpen = false; list.classList.remove('show');
+  page.scrollTop = 0; page.classList.add('show'); setPaged(true);
+  revealDetails(); flyFrom(src, i);
+}
+function openFromCard(card, scrollTop) {
+  const i = +card.dataset.i, src = $('.ci', card).getBoundingClientRect();
+  if (scrollTop) page.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
+  lastPrint = i; renderPage(i);
+  if (!pageOpen) { pageOpen = true; listOpen = false; page.scrollTop = 0; page.classList.add('show'); list.classList.remove('show'); setPaged(true); }
+  revealDetails(); flyFrom(src, i);
+}
+$('#crow').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openFromCard(c, true); });
+$('#lgrid').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openFromCard(c, false); });
+
+function openList() {
+  pageOpen = false; page.classList.remove('show');
+  listOpen = true; list.classList.add('show'); list.scrollTop = 0;
+  setPaged(true); setToggle('list');
+}
+function toGallery() {
+  const was = pageOpen || listOpen;
+  pageOpen = listOpen = false; page.classList.remove('show'); list.classList.remove('show');
+  setPaged(false); setToggle('gallery');
+  if (!was) return;
+  if (lastPrint !== null) {
+    let best = null, bd = 1e9;
+    for (const rec of prints) { if (rec.i !== lastPrint) continue; const d = Math.abs(nearAngle(rec.angle, cur.th) - cur.th); if (d < bd) { bd = d; best = rec; } }
+    const a = nearAngle(best.angle, cur.th);
+    mode = 'walk'; glide = null; walkTh = target = a + D; cur = walkPose(walkTh);
+    focusOn(best);
+  }
+}
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (!g) return;
+  e.preventDefault();
+  g.dataset.go === 'list' ? openList() : toGallery();
+});
+
+/* nav "Lễ cưới" / "Gia đình": open a photo page with that info row unfolded */
+document.addEventListener('click', e => {
+  const l = e.target.closest('[data-info]'); if (!l) return;
+  e.preventDefault();
+  openPrint(lastPrint ?? 0, null);
+  $$('#acc > div').forEach((row, n) => {
+    const open = n === +l.dataset.info, body = row.lastElementChild;
+    row.classList.toggle('open', open); body.style.height = open ? body.scrollHeight + 'px' : '0px';
+  });
+});
+</script>
 </body>
 </html>
